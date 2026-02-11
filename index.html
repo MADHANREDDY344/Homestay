@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiranya Homestay </title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<style>
+  .animated-gallery-section {
+    padding: 80px 0;
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.4)), url('images/maredumalli.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+  }
+  
+  .animated-gallery-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.5) 100%);
+    pointer-events: none;
+  }
+  
+  .box:hover{
+    animation-play-state: paused;
+    
+}
+.box {
+    position: relative;
+    width: 200px;
+    height: 300px;
+    transform-style: preserve-3d;
+    transform: perspective(1000px);
+    animation: animate 30s linear infinite;
+    margin: 0 auto;
+    background: rgba(0, 0, 0, 0.9);
+    border-radius: 10px;
+    padding: 20px;
+}
+@keyframes animate {
+    0%{
+        transform: perspective(1000px) rotateY(0deg);
+    }
+    100%{
+        transform: perspective(1000px) rotateY(360deg);
+    }
+}
+.box span{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    transform: rotateY(calc(var(--i) * 45deg)) translateZ(240px);
+    transition: all 0.5s ease;
+    cursor: pointer;
+}
+
+.box span:hover{
+    transform: rotateY(calc(var(--i) * 45deg)) translateZ(260px) scale(1.05);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    z-index: 100;
+}
+
+.box span::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+    transition: all 0.3s ease;
+}
+
+.box span:hover::before{
+    box-shadow: inset 0 0 25px rgba(0,0,0,0.3);
+}
+
+.box span img{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.5s ease;
+}
+
+.box span:hover img{
+    transform: scale(1.02);
+    filter: brightness(1.05);
+}
+</style>
+<body>
+  
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Kiranya Logo">
+        <div class="logo-text">
+          <span class="logo-title">Kiranya</span>
+          <span class="logo-sub">Homestay</span>
+        </div>
+      </a>
+      
+      <div class="nav-toggle" id="navToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="amenities.html" class="nav-link">Amenities</a></li>
+        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="places.html" class="nav-link">Nearby Places</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+        <li><a href="#" class="btn-book">Book Now</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Slider Section -->
+  <section class="hero-slider">
+    <div class="slider-container">
+      <div class="slide active" style="background-image: url('images/HOMESTAY-.jpg');">
+        <div class="slide-overlay"></div>
+        <div class="slide-content slide-content-middle">
+          <h1 class="slide-title" data-animation="fadeInUp">Welcome to Kiranya Homestay</h1>
+          <p class="slide-text" data-animation="fadeInUp" data-delay="200">Experience authentic rural living in the heart of Godavari region</p>
+          <a href="contact.html" class="btn-primary" data-animation="fadeInUp" data-delay="400">Plan Your Stay</a>
+        </div>
+      </div>
+      
+      <div class="slide" style="background-image: url('images/FamilySuite_.jpg');">
+        <div class="slide-overlay"></div>
+        <div class="slide-content slide-content-middle">
+          <h1 class="slide-title" data-animation="fadeInUp">Your Peaceful Retreat</h1>
+          <p class="slide-text" data-animation="fadeInUp" data-delay="200">Surrounded by nature, farms, and traditional village charm</p>
+          <a href="amenities.html" class="btn-primary" data-animation="fadeInUp" data-delay="400">Explore Features</a>
+        </div>
+      </div>
+      
+      <div class="slide" style="background-image: url('images/modern rooms.png');">
+        <div class="slide-overlay"></div>
+        <div class="slide-content slide-content-middle">
+          <h1 class="slide-title" data-animation="fadeInUp">Create Lasting Memories</h1>
+          <p class="slide-text" data-animation="fadeInUp" data-delay="200">Perfect for families, friends, and nature lovers</p>
+          <a href="gallery.html" class="btn-primary" data-animation="fadeInUp" data-delay="400">View Gallery</a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Slider Controls -->
+    <div class="slider-controls">
+      <button class="slider-btn prev" id="prevBtn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </button>
+      <div class="slider-dots" id="sliderDots"></div>
+      <button class="slider-btn next" id="nextBtn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- Quick Features Section -->
+  <section class="quick-features">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-card" data-aos="fade-up">
+          <div class="feature-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <h3>Comfortable Rooms</h3>
+          <p>Spacious accommodation with modern amenities</p>
+        </div>
+        
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="feature-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <h3>Prime Location</h3>
+          <p>Near Rajahmundry with easy access to attractions</p>
+        </div>
+        
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="feature-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+              <line x1="9" y1="9" x2="9.01" y2="9"/>
+              <line x1="15" y1="9" x2="15.01" y2="9"/>
+            </svg>
+          </div>
+          <h3>Warm Hospitality</h3>
+          <p>Experience authentic Telugu culture and cuisine</p>
+        </div>
+        
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="feature-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3>Family Friendly</h3>
+          <p>Perfect for family gatherings and celebrations</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Welcome Section - Innovative Design -->
+  <section class="welcome-section-new">
+    <div class="welcome-bg-pattern"></div>
+    
+    <div class="container">
+      <!-- Section Header with Animated Line -->
+      <div class="welcome-header">
+        <div class="animated-line"></div>
+        <span class="section-label-new">Discover Kiranya</span>
+        <h2 class="section-title-new">Your Home Away From Home</h2>
+        <div class="animated-line"></div>
+      </div>
+
+      <!-- Main Content Grid -->
+      <div class="welcome-grid">
+        <!-- Left: Image Collage with Hover Effects -->
+        <div class="welcome-images-new">
+          <div class="image-stack">
+            <div class="stack-card card-1">
+              <img src="images/4.jpg" alt="Kiranya Homestay">
+              <div class="card-shine"></div>
+            </div>
+            <div class="stack-card card-2">
+              <img src="images/maredumalli.jpeg" alt="Interior">
+              <div class="card-shine"></div>
+            </div>
+            <div class="stack-card card-3">
+              <img src="images/WhatsApp Image 2025-12-18 at 5.27.42 PM (1).jpeg" alt="Dining">
+              <div class="card-shine"></div>
+            </div>
+          </div>
+          
+          <!-- Floating Stats Badges -->
+          <div class="floating-badge badge-1">
+            <div class="badge-icon">📍</div>
+            <div class="badge-content">
+              <span class="badge-number">35 km</span>
+              <span class="badge-text">From City</span>
+            </div>
+          </div>
+          <div class="floating-badge badge-2">
+            <div class="badge-icon">⭐</div>
+            <div class="badge-content">
+              <span class="badge-number">100%</span>
+              <span class="badge-text">Satisfaction</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Content with Interactive Cards -->
+        <div class="welcome-content-new">
+          <div class="content-intro">
+            <p class="intro-paragraph">
+              Escape the chaos of city life and immerse yourself in the <span class="highlight-text">tranquil beauty</span> of rural Andhra Pradesh. Nestled in the serene village of Veeralankapalli, Kiranya Homestay offers an authentic rural retreat where <span class="highlight-text">time slows down</span> and nature takes center stage.
+            </p>
+          </div>
+
+          <!-- Feature Cards with Icons -->
+          <div class="feature-cards-grid">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                  <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+              </div>
+              <h4>Authentic Village Life</h4>
+              <p>Experience traditional Telugu hospitality and rich cultural heritage</p>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <h4>Nature & Serenity</h4>
+              <p>Surrounded by lush greenery, coconut groves, and peaceful landscapes</p>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+              </div>
+              <h4>Home-Cooked Meals</h4>
+              <p>Savor traditional Telugu cuisine prepared with love and local ingredients</p>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <h4>Disconnect to Reconnect</h4>
+              <p>Perfect sanctuary to rejuvenate your soul and reconnect with nature</p>
+            </div>
+          </div>
+
+          <!-- CTA Button with Animation -->
+          <div class="welcome-cta">
+            <a href="about.html" class="btn-discover">
+              <span>Discover Our Story</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Highlights Bar -->
+      <div class="welcome-highlights-bar">
+        <div class="highlight-bar-item">
+          <span class="bar-icon">🌾</span>
+          <span class="bar-text">Organic Farm Experience</span>
+        </div>
+        <div class="highlight-bar-item">
+          <span class="bar-icon">🏛️</span>
+          <span class="bar-text">Ancient Temples Nearby</span>
+        </div>
+        <div class="highlight-bar-item">
+          <span class="bar-icon">🌄</span>
+          <span class="bar-text">Scenic Natural Wonders</span>
+        </div>
+        <div class="highlight-bar-item">
+          <span class="bar-icon">👨‍👩‍👧‍👦</span>
+          <span class="bar-text">Perfect for Families</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section class="experience-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">The Kiranya Experience</span>
+        <h2 class="section-title">More Than Just A Stay</h2>
+        <p>Discover what makes Kiranya Homestay a truly unforgettable destination</p>
+      </div>
+
+      <div class="experience-grid">
+        <div class="experience-card" data-aos="zoom-in">
+          <div class="experience-image">
+            <img src="images/Village-tourism.jpg" alt="Rural Life">
+            <div class="experience-overlay">
+              
+            </div>
+          </div>
+          <div class="experience-content">
+            <h3>Immerse in Rural Culture</h3>
+            <ul class="experience-features">
+              <li>✓ Village walks and farm tours</li>
+              <li>✓ Traditional craft demonstrations</li>
+              <li>✓ Local cultural interactions</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="experience-card" data-aos="zoom-in" data-aos-delay="100">
+          <div class="experience-image">
+            <img src="images/Modern Comfort.jpg" alt="Comfort">
+            <div class="experience-overlay">
+              <span class="experience-tag">Comfortable</span>
+            </div>
+          </div>
+          <div class="experience-content">
+            <h3>Modern Comfort Meets Tradition</h3>
+          
+            <ul class="experience-features">
+              <li>✓ Comfortable beds & clean linens</li>
+              <li>✓ Modern bathrooms with hot water</li>
+              <li>✓ Wi-Fi connectivity available</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="experience-card" data-aos="zoom-in" data-aos-delay="200">
+          <div class="experience-image">
+            <img src="images/4.jpg" alt="Nature">
+            <div class="experience-overlay">
+              <span class="experience-tag">Peaceful</span>
+            </div>
+          </div>
+          <div class="experience-content">
+            <h3>Reconnect with Nature</h3>
+           
+              <li>✓ Lush green surroundings</li>
+              <li>✓ Peaceful & pollution-free environment</li>
+              <li>✓ Perfect for meditation & relaxation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Activities Section -->
+  <section class="activities-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">Things To Do</span>
+        <h2 class="section-title">Create Lasting Memories</h2>
+        <p>From spiritual journeys to nature adventures, there's something for everyone</p>
+      </div>
+
+      <div class="activities-grid">
+        <div class="activity-card" data-aos="flip-left">
+          <div class="activity-icon">🛕</div>
+          <h3>Temple Tours</h3>
+          <p>Visit ancient temples including Thantikonda Anjaneya Swamy Temple, Korukonda Fort, and other sacred sites rich in history and spirituality.</p>
+        </div>
+
+        <div class="activity-card" data-aos="flip-left" data-aos-delay="100">
+          <div class="activity-icon">🌳</div>
+          <h3>Nature Walks</h3>
+          <p>Explore Maredumilli forests, scenic reservoirs, and lush green landscapes perfect for photography and peaceful contemplation.</p>
+        </div>
+
+        <div class="activity-card" data-aos="flip-left" data-aos-delay="200">
+          <div class="activity-icon">🚣</div>
+          <h3>River Activities</h3>
+          <p>Enjoy boating on the Godavari river at nearby Krishna Rao Garden and experience the majestic beauty of this sacred river.</p>
+        </div>
+
+        <div class="activity-card" data-aos="flip-left" data-aos-delay="300">
+          <div class="activity-icon">🍲</div>
+          <h3>Culinary Journey</h3>
+          <p>Savor authentic Telugu cuisine, learn traditional cooking methods, and taste dishes prepared with organic, locally-sourced ingredients.</p>
+        </div>
+
+        <div class="activity-card" data-aos="flip-left" data-aos-delay="400">
+          <div class="activity-icon">📸</div>
+          <h3>Photography</h3>
+          <p>Capture stunning rural landscapes, golden hour sunsets, traditional village life, and create beautiful memories to cherish forever.</p>
+        </div>
+
+        <div class="activity-card" data-aos="flip-left" data-aos-delay="500">
+          <div class="activity-icon">🎉</div>
+          <h3>Celebrations</h3>
+          <p>Host family gatherings, birthday parties, or small events in our spacious premises with ample outdoor space and personalized arrangements.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Perfect For Section - Ultra Creative Design -->
+  <section class="perfect-for-section-creative">
+    <div class="creative-bg-image"></div>
+    
+    <div class="container">
+      <div class="section-header-creative">
+        <span class="creative-badge">Ideal For</span>
+        <h2 class="creative-title">Who Should Visit Kiranya?</h2>
+        <p class="creative-subtitle">Our homestay welcomes diverse travelers seeking authentic experiences</p>
+      </div>
+
+      <div class="creative-cards-wrapper">
+        <!-- Card 1 -->
+        <div class="creative-card" data-aos="zoom-in" data-aos-delay="100">
+          <div class="card-glass">
+            <div class="card-number-bg">01</div>
+            <div class="card-icon-creative">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <h3>Families</h3>
+            <p>Create beautiful memories with your loved ones in a safe, spacious, and family-friendly environment.</p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="creative-card" data-aos="zoom-in" data-aos-delay="200">
+          <div class="card-glass">
+            <div class="card-number-bg">02</div>
+            <div class="card-icon-creative">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                <path d="M2 17l10 5 10-5"/>
+                <path d="M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <h3>Spiritual Seekers</h3>
+            <p>Embark on a spiritual journey visiting nearby ancient temples and sacred sites.</p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="creative-card" data-aos="zoom-in" data-aos-delay="300">
+          <div class="card-glass">
+            <div class="card-number-bg">03</div>
+            <div class="card-icon-creative">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <h3>Nature Lovers</h3>
+            <p>Immerse yourself in pristine natural beauty, explore forests and reservoirs.</p>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="creative-card" data-aos="zoom-in" data-aos-delay="400">
+          <div class="card-glass">
+            <div class="card-number-bg">04</div>
+            <div class="card-icon-creative">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <h3>Weekend Escapers</h3>
+            <p>Take a break from hectic city life. Just 35 km from Rajahmundry.</p>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="creative-card" data-aos="zoom-in" data-aos-delay="500">
+          <div class="card-glass">
+            <div class="card-number-bg">05</div>
+            <div class="card-icon-creative">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+            </div>
+            <h3>Culture Enthusiasts</h3>
+            <p>Experience authentic Telugu culture, traditional customs, and warm hospitality.</p>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="creative-card" data-aos="zoom-in" data-aos-delay="600">
+          <div class="card-glass">
+            <div class="card-number-bg">06</div>
+            <div class="card-icon-creative">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+            </div>
+            <h3>Photography Enthusiasts</h3>
+            <p>Capture stunning rural landscapes, traditional architecture, and vibrant village life.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Premium Rooms Showcase Section -->
+  <section class="rooms-showcase-section">
+    <div class="container-fluid">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">Accommodation</span>
+        <h2 class="section-title">Our Comfortable Rooms</h2>
+        <p>Experience the perfect blend of comfort and rural charm</p>
+      </div>
+
+      <div class="rooms-showcase">
+        <!-- Room Card 1 - Deluxe -->
+        <div class="room-showcase-card" data-aos="fade-up" data-room="deluxe">
+          <div class="room-showcase-image">
+            <div class="room-image-slider">
+              <img src="images/deluxe room 1.jpg" alt="Deluxe Room 1" class="room-slide active">
+              <img src="images/deluxe room 2.jpg" alt="Deluxe Room 2" class="room-slide">
+              <img src="images/deluxe room 3.jpg" alt="Deluxe Room 3" class="room-slide">
+            </div>
+            <div class="room-image-overlay"></div>
+            <div class="room-dots">
+              <span class="dot active" data-slide="0"></span>
+              <span class="dot" data-slide="1"></span>
+              <span class="dot" data-slide="2"></span>
+            </div>
+          </div>
+          
+          <div class="room-showcase-content">
+            <h3 class="room-title">DELUXE GUEST ROOM</h3>
+            <p class="room-description">Our generously sized standard rooms are available with comfortable beds overlooking the property's surrounding natural beauty. Perfect for families and groups seeking spacious accommodation.</p>
+            
+            <div class="room-features-grid">
+              <div class="room-feature">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                </svg>
+                <span>Spacious Interiors</span>
+              </div>
+              <div class="room-feature">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                </svg>
+                <span>Luxurious Linens</span>
+              </div>
+              <div class="room-feature">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="7" width="20" height="15" rx="2" ry="2"/>
+                </svg>
+                <span>Modern Design</span>
+              </div>
+              <div class="room-feature">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                </svg>
+                <span>Premium Amenities</span>
+              </div>
+            </div>
+            
+            <div class="room-booking-info">
+              <button class="room-book-btn">
+                <span>BOOK NOW</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </button>
+              <div class="room-pricing">
+                <div class="price-item">
+                  <span class="price-label">Room Capacity</span>
+                  <span class="price-value">4-6 Guests</span>
+                </div>
+                <div class="price-item">
+                  <span class="price-label">Starting at</span>
+                  <span class="price-value">Contact Us</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Room Card 2 - Family Suite -->
+        <div class="room-showcase-card reverse" data-aos="fade-up" data-aos-delay="100" data-room="family">
+          <div class="room-showcase-image">
+            <div class="room-image-slider">
+              <img src="images/FamilySuite_.jpg" alt="Family Suite 1" class="room-slide active">
+              <img src="images/family suite 2.jpg" alt="Family Suite 2" class="room-slide">
+              <img src="images/family suite 3.webp" alt="Family Suite 3" class="room-slide">
+            </div>
+            <div class="room-image-overlay"></div>
+            <div class="room-dots">
+              <span class="dot active" data-slide="0"></span>
+              <span class="dot" data-slide="1"></span>
+              <span class="dot" data-slide="2"></span>
+            </div>
+          </div>
+          
+          <div class="room-showcase-content">
+            <h3 class="room-title">FAMILY SUITE</h3>
+            <p class="room-description">Self-contained private villa with premium individual rooms exclusively for your family. Quiet as little birds, complete with all modern facilities, air-conditioning, and private dining area for ultimate comfort.</p>
+            
+            <div class="room-features-grid">
+              <div class="room-feature">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                </svg>
+                <span>Private Villa</span>
+              </div>
+              <div class="room-feature">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                </svg>
+                <span>Air Conditioning</span>
+              </div>
+              <div class="room-feature">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+                </svg>
+                <span>Private Dining</span>
+              </div>
+              <div class="room-feature">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                </svg>
+                <span>Premium Facilities</span>
+              </div>
+            </div>
+            
+            <div class="room-booking-info">
+              <button class="room-book-btn">
+                <span>BOOK NOW</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </button>
+              <div class="room-pricing">
+                <div class="price-item">
+                  <span class="price-label">Room Capacity</span>
+                  <span class="price-value">6-10 Guests</span>
+                </div>
+                <div class="price-item">
+                  <span class="price-label">Starting at</span>
+                  <span class="price-value">Contact Us</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Room Card 3 - Standard -->
+        <div class="room-showcase-card" data-aos="fade-up" data-aos-delay="200" data-room="standard">
+          <div class="room-showcase-image">
+            <div class="room-image-slider">
+              <img src="images/standard 1.jpg" alt="Standard Room 1" class="room-slide active">
+              <img src="images/standard 3.jpg" alt="Standard Room 2" class="room-slide">
+              <img src="images/standard 2.webp" alt="Standard Room 3" class="room-slide">
+            </div>
+            <div class="room-image-overlay"></div>
+            <div class="room-dots">
+              <span class="dot active" data-slide="0"></span>
+              <span class="dot" data-slide="1"></span>
+              <span class="dot" data-slide="2"></span>
+            </div>
+          </div>
+          
+          <div class="room-showcase-content">
+            <h3 class="room-title">STANDARD ROOM</h3>
+            <p class="room-description">Comfortable and well-appointed rooms with modern amenities and traditional charm. Ideal for couples and small families looking for a cozy, authentic rural experience with all essential comforts.</p>
+            
+            <div class="room-features-grid">
+              <div class="room-feature">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                </svg>
+                <span>Comfortable Beds</span>
+              </div>
+              <div class="room-feature">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="7" width="20" height="15" rx="2" ry="2"/>
+                </svg>
+                <span>Attached Bathroom</span>
+              </div>
+              <div class="room-feature">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                </svg>
+                <span>Hot Water 24/7</span>
+              </div>
+              <div class="room-feature">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                </svg>
+                <span>Garden View</span>
+              </div>
+            </div>
+            
+            <div class="room-booking-info">
+              <button class="room-book-btn">
+                <span>BOOK NOW</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </button>
+              <div class="room-pricing">
+                <div class="price-item">
+                  <span class="price-label">Room Capacity</span>
+                  <span class="price-value">2-4 Guests</span>
+                </div>
+                <div class="price-item">
+                  <span class="price-label">Starting at</span>
+                  <span class="price-value">Contact Us</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section" style="background-color:cadetblue;">
+    <div class="container ">
+      <div class="cta-content" data-aos="zoom-in">
+        <h2>Ready for an Unforgettable Experience?</h2>
+        <p>Book your stay at Kiranya Homestay and immerse yourself in rural tranquility</p>
+        <div class="cta-buttons">
+          <a href="contact.html" class="btn-primary">Contact Us</a>
+          <a href="tel:+919966881859" class="btn-outline">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            Call Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+ <!-- Animated Image Gallery Box -->
+  <section class="animated-gallery-section">
+    <div class="box">
+      <!-- Room Images -->
+      <span style="--i:1"><img src="images/deluxe room 1.jpg" alt="Deluxe Room"></span>
+      <span style="--i:2"><img src="images/FamilySuite_.jpg" alt="Family Suite"></span>
+      <span style="--i:3"><img src="images/standard 1.jpg" alt="Standard Room"></span>
+      <!-- Nature Images -->
+      <span style="--i:4"><img src="images/maredumalli.jpeg" alt="Maredumilli Forest"></span>
+      <span style="--i:5"><img src="images/charming-villages.jpg" alt="Village Nature"></span>
+      <span style="--i:6"><img src="images/Village-tourism.jpg" alt="Rural Landscape"></span>
+      <!-- Homestay Images -->
+      <span style="--i:7"><img src="images/1.jpg" alt="Kiranya Homestay"></span>
+      <span style="--i:8"><img src="images/4.jpg" alt="Homestay Exterior"></span>
+    </div>
+    
+    <!-- Optional: Add a title for the gallery -->
+    <div style="text-align: center; margin-top: 80px; position: relative; z-index: 10;">
+      <h2 style="color: white; font-size: 2.5rem; text-shadow: 0 4px 20px rgba(0,0,0,0.5); font-family: 'Playfair Display', serif;">Explore Our Gallery</h2>
+      <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem; margin-top: 10px; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">Discover the beauty of Kiranya Homestay</p>
+    </div>
+  </section>
+  <!-- Newsletter Section -->
+  <section class="newsletter-section">
+    <div class="newsletter-container">
+      <div class="newsletter-content">
+        <div class="newsletter-text" data-aos="fade-right">
+          <h2>Stay Connected with Kiranya</h2>
+          <p>Subscribe to receive exclusive offers, travel tips, and updates about our rural retreat</p>
+        </div>
+        <div class="newsletter-form" data-aos="fade-left">
+          <form id="newsletterForm">
+            <div class="input-group">
+              <input type="email" placeholder="Enter your email address" required>
+              <button type="submit" class="newsletter-btn">
+                <span>Subscribe</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Innovative Footer -->
+  <footer class="footer-innovative">
+    <!-- Animated Background -->
+    <div class="footer-bg-animation"></div>
+    
+    <!-- Main Footer Content -->
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- About Column -->
+          <div class="footer-column" data-aos="fade-up">
+            <div class="footer-logo-section">
+              <img src="images/logo.png" alt="Kiranya Logo" class="footer-logo-img">
+              <div class="footer-logo-text">
+                <h3>Kiranya Homestay</h3>
+                <p class="footer-tagline">Your Rural Retreat</p>
+              </div>
+            </div>
+            <p class="footer-description">Experience authentic village life with modern comforts in the heart of Godavari region. Where nature meets hospitality.</p>
+            
+            <!-- Social Links with Fire Effect -->
+            <div class="footer-social">
+              <a href="#" class="social-icon facebook" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+              </a>
+              <a href="#" class="social-icon instagram" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+              </a>
+              <a href="https://wa.me/919966881859" class="social-icon whatsapp" aria-label="WhatsApp">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+              </a>
+              <a href="tel:+919966881859" class="social-icon phone" aria-label="Phone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="footer-column" data-aos="fade-up" data-aos-delay="100">
+            <h4 class="footer-title">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="amenities.html">Amenities</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="places.html">Nearby Places</a></li>
+            </ul>
+          </div>
+
+          <!-- Explore -->
+          <div class="footer-column" data-aos="fade-up" data-aos-delay="200">
+            <h4 class="footer-title">Explore</h4>
+            <ul class="footer-links">
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="#" id="bookNowBtn">Book Now</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="footer-column" data-aos="fade-up" data-aos-delay="300">
+            <h4 class="footer-title">Get In Touch</h4>
+            <ul class="footer-contact">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Veeralankapalli, Gokavaram<br>East Godavari, AP 533286</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <span>+91-99668 81859</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <span>+91-94925 71985</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Illustration -->
+    <div class="footer-illustration">
+      <svg viewBox="0 0 1200 200" preserveAspectRatio="none">
+        <!-- Hills -->
+        <path class="hill-1" d="M0,100 Q300,20 600,100 T1200,100 L1200,200 L0,200 Z" fill="rgba(44, 95, 45, 0.3)"/>
+        <path class="hill-2" d="M0,120 Q400,40 800,120 T1200,120 L1200,200 L0,200 Z" fill="rgba(44, 95, 45, 0.5)"/>
+        
+        <!-- Realistic Trees with Wind Animation -->
+        <g class="trees">
+          <!-- Tree 1 - Left -->
+          <g>
+            <rect x="145" y="140" width="10" height="35" fill="rgba(101, 67, 33, 0.9)"/>
+            <ellipse cx="150" cy="145" rx="12" ry="25" fill="rgba(34, 75, 35, 0.9)"/>
+            <ellipse cx="150" cy="140" rx="14" ry="28" fill="rgba(44, 95, 45, 0.85)"/>
+            <ellipse cx="150" cy="135" rx="16" ry="32" fill="rgba(54, 105, 55, 0.8)"/>
+            <ellipse cx="150" cy="130" rx="13" ry="26" fill="rgba(64, 115, 65, 0.75)"/>
+          </g>
+          
+          <!-- Tree 2 - Center Left -->
+          <g>
+            <rect x="343" y="125" width="14" height="45" fill="rgba(101, 67, 33, 0.9)"/>
+            <ellipse cx="350" cy="132" rx="15" ry="32" fill="rgba(34, 75, 35, 0.9)"/>
+            <ellipse cx="350" cy="126" rx="18" ry="36" fill="rgba(44, 95, 45, 0.85)"/>
+            <ellipse cx="350" cy="120" rx="20" ry="40" fill="rgba(54, 105, 55, 0.8)"/>
+            <ellipse cx="350" cy="114" rx="16" ry="34" fill="rgba(64, 115, 65, 0.75)"/>
+            <ellipse cx="350" cy="108" rx="12" ry="28" fill="rgba(74, 125, 75, 0.7)"/>
+          </g>
+          
+          <!-- Tree 3 - Center -->
+          <g>
+            <rect x="595" y="135" width="12" height="38" fill="rgba(101, 67, 33, 0.9)"/>
+            <ellipse cx="601" cy="140" rx="13" ry="27" fill="rgba(34, 75, 35, 0.9)"/>
+            <ellipse cx="601" cy="135" rx="15" ry="30" fill="rgba(44, 95, 45, 0.85)"/>
+            <ellipse cx="601" cy="130" rx="17" ry="34" fill="rgba(54, 105, 55, 0.8)"/>
+            <ellipse cx="601" cy="125" rx="14" ry="29" fill="rgba(64, 115, 65, 0.75)"/>
+          </g>
+          
+          <!-- Tree 4 - Center Right -->
+          <g>
+            <rect x="843" y="130" width="14" height="42" fill="rgba(101, 67, 33, 0.9)"/>
+            <ellipse cx="850" cy="136" rx="14" ry="30" fill="rgba(34, 75, 35, 0.9)"/>
+            <ellipse cx="850" cy="130" rx="17" ry="34" fill="rgba(44, 95, 45, 0.85)"/>
+            <ellipse cx="850" cy="124" rx="19" ry="38" fill="rgba(54, 105, 55, 0.8)"/>
+            <ellipse cx="850" cy="118" rx="15" ry="32" fill="rgba(64, 115, 65, 0.75)"/>
+          </g>
+          
+          <!-- Tree 5 - Right -->
+          <g>
+            <rect x="1044" y="138" width="12" height="36" fill="rgba(101, 67, 33, 0.9)"/>
+            <ellipse cx="1050" cy="143" rx="13" ry="28" fill="rgba(34, 75, 35, 0.9)"/>
+            <ellipse cx="1050" cy="138" rx="15" ry="31" fill="rgba(44, 95, 45, 0.85)"/>
+            <ellipse cx="1050" cy="133" rx="18" ry="35" fill="rgba(54, 105, 55, 0.8)"/>
+            <ellipse cx="1050" cy="128" rx="14" ry="30" fill="rgba(64, 115, 65, 0.75)"/>
+          </g>
+        </g>
+        
+        <!-- Sun/Moon -->
+        <circle class="sun-moon" cx="1050" cy="60" r="30" fill="rgba(255, 193, 7, 0.6)"/>
+        
+        <!-- Stars -->
+        <circle class="star star-1" cx="100" cy="30" r="2" fill="white" opacity="0.8"/>
+        <circle class="star star-2" cx="250" cy="50" r="1.5" fill="white" opacity="0.6"/>
+        <circle class="star star-3" cx="500" cy="25" r="2" fill="white" opacity="0.7"/>
+        <circle class="star star-4" cx="750" cy="45" r="1.5" fill="white" opacity="0.8"/>
+        <circle class="star star-5" cx="900" cy="35" r="2" fill="white" opacity="0.6"/>
+      </svg>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="footer-bottom-content">
+          <p>&copy; 2025 Kiranya Homestay. All rights reserved.</p>
+          <p class="footer-love">Designed with <span class="heart">❤️</span> for authentic rural experiences</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Premium Booking Modal -->
+  <div class="modal" id="bookingModal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content-premium">
+      <span class="modal-close" id="modalClose">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </span>
+      
+      <div class="modal-header-premium">
+        <div class="modal-icon-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+        </div>
+        <h2>Book Your Perfect Stay</h2>
+        <p>Fill in your details and we'll confirm your reservation</p>
+      </div>
+      
+      <form id="bookingForm" class="booking-form-premium">
+        <div class="form-row">
+          <div class="form-group-premium">
+            <label>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              Full Name
+            </label>
+            <input type="text" placeholder="Enter your full name" required>
+          </div>
+          
+          <div class="form-group-premium">
+            <label>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              Phone Number
+            </label>
+            <input type="tel" placeholder="+91 XXXXX XXXXX" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group-premium">
+            <label>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              Check-in Date
+            </label>
+            <input type="date" required>
+          </div>
+          
+          <div class="form-group-premium">
+            <label>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              Check-out Date
+            </label>
+            <input type="date" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group-premium">
+            <label>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              Check-in Time
+            </label>
+            <select required>
+              <option value="">Select time</option>
+              <option value="12:00 AM">12:00 AM</option>
+              <option value="1:00 AM">1:00 AM</option>
+              <option value="2:00 AM">2:00 AM</option>
+              <option value="3:00 AM">3:00 AM</option>
+              <option value="4:00 AM">4:00 AM</option>
+              <option value="5:00 AM">5:00 AM</option>
+              <option value="6:00 AM">6:00 AM</option>
+              <option value="7:00 AM">7:00 AM</option>
+              <option value="8:00 AM">8:00 AM</option>
+              <option value="9:00 AM">9:00 AM</option>
+              <option value="10:00 AM">10:00 AM</option>
+              <option value="11:00 AM">11:00 AM</option>
+              <option value="12:00 PM">12:00 PM</option>
+              <option value="1:00 PM">1:00 PM</option>
+              <option value="2:00 PM">2:00 PM</option>
+              <option value="3:00 PM">3:00 PM</option>
+              <option value="4:00 PM">4:00 PM</option>
+              <option value="5:00 PM">5:00 PM</option>
+              <option value="6:00 PM">6:00 PM</option>
+              <option value="7:00 PM">7:00 PM</option>
+              <option value="8:00 PM">8:00 PM</option>
+              <option value="9:00 PM">9:00 PM</option>
+              <option value="10:00 PM">10:00 PM</option>
+              <option value="11:00 PM">11:00 PM</option>
+            </select>
+          </div>
+          
+          <div class="form-group-premium">
+            <label>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              Check-out Time
+            </label>
+            <select required>
+              <option value="">Select time</option>
+              <option value="12:00 AM">12:00 AM</option>
+              <option value="1:00 AM">1:00 AM</option>
+              <option value="2:00 AM">2:00 AM</option>
+              <option value="3:00 AM">3:00 AM</option>
+              <option value="4:00 AM">4:00 AM</option>
+              <option value="5:00 AM">5:00 AM</option>
+              <option value="6:00 AM">6:00 AM</option>
+              <option value="7:00 AM">7:00 AM</option>
+              <option value="8:00 AM">8:00 AM</option>
+              <option value="9:00 AM">9:00 AM</option>
+              <option value="10:00 AM">10:00 AM</option>
+              <option value="11:00 AM">11:00 AM</option>
+              <option value="12:00 PM">12:00 PM</option>
+              <option value="1:00 PM">1:00 PM</option>
+              <option value="2:00 PM">2:00 PM</option>
+              <option value="3:00 PM">3:00 PM</option>
+              <option value="4:00 PM">4:00 PM</option>
+              <option value="5:00 PM">5:00 PM</option>
+              <option value="6:00 PM">6:00 PM</option>
+              <option value="7:00 PM">7:00 PM</option>
+              <option value="8:00 PM">8:00 PM</option>
+              <option value="9:00 PM">9:00 PM</option>
+              <option value="10:00 PM">10:00 PM</option>
+              <option value="11:00 PM">11:00 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group-premium">
+            <label>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+              Room Type
+            </label>
+            <select required class="room-type-dropdown">
+              <option value="">Select room type</option>
+              <option value="standard">Standard Room - Comfortable & Cozy</option>
+              <option value="deluxe">Deluxe Room - Spacious & Luxurious</option>
+              <option value="family">Family Suite - Private Villa</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group-premium">
+            <label>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+              Number of Guests
+            </label>
+            <select required>
+              <option value="">Select guests</option>
+              <option value="1">1 Guest</option>
+              <option value="2">2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5">5 Guests</option>
+              <option value="6">6 Guests</option>
+              <option value="7">7+ Guests</option>
+            </select>
+          </div>
+
+          <div class="form-group-premium">
+            <label>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+              Email (Optional)
+            </label>
+            <input type="email" placeholder="your@email.com">
+          </div>
+        </div>
+
+        <div class="form-group-premium full-width">
+          <label>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            Special Requests (Optional)
+          </label>
+          <textarea placeholder="Any special requirements or preferences..." rows="3"></textarea>
+        </div>
+        
+        <button type="submit" class="btn-submit-premium">
+          <span class="btn-text">Confirm Booking</span>
+          <span class="btn-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 11 12 14 22 4"/>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+          </span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
